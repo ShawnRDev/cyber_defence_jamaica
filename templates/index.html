@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero">
+  <h1>Cyber Defence Jamaica</h1>
+  <p class="tagline">Your Trusted Cybersecurity Partner in Jamaica</p>
+</section>
+
+<!-- Services Section -->
+<section class="page services">
+  <h2 style="text-align:center; margin-top:40px;">Our Services</h2>
+  <p class="intro">Protect your business with Jamaica's cybersecurity experts. We offer tailored solutions to secure your operations.</p>
+
+  <div class="cards">
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/SOC.jpeg') }}" alt="SOC Monitoring Icon">
+      <h3>SOC Monitoring</h3>
+      <p>24/7 monitoring to detect threats and prevent breaches. Keep your business safe before attacks happen.</p>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/Pentext.png') }}" alt="Penetration Testing Icon">
+      <h3>Penetration Testing</h3>
+      <p>Identify vulnerabilities before attackers do. Ensure your systems are secure and resilient.</p>
+    </div>
+
+    <div class="card">
+      <img src="{{ url_for('static', filename='images/Compliance.png') }}" alt="Compliance Audits Icon">
+      <h3>Compliance Audits</h3>
+      <p>Ensure your organization meets security standards and regulations. Stay compliant with local and international laws.</p>
+    </div>
+  </div>
+
+  <div class="cta" style="text-align:center; margin-top:30px;">
+    <a href="{{ url_for('contact') }}" class="btn">Get a Free Consultation</a>
+  </div>
+</section>
+
+{% endblock %}

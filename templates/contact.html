@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" style="background-image: url('{{ url_for('static', filename='images/contact-hero.jpg') }}');">
+  <h1>Contact Cyber Defence Jamaica</h1>
+  <p class="tagline">Get in Touch With Jamaica's Cybersecurity Experts</p>
+</section>
+
+<!-- Contact Form Section -->
+<section class="page contact" style="text-align:center; max-width:600px; margin: 0 auto; padding: 40px 20px;">
+  <p class="intro">Have questions or need a consultation? Fill out the form below and our experts will reach out to you.</p>
+
+  <form action="{{ url_for('contact') }}" method="POST">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" name="phone">
+
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Optional: You can add card or form animations here if needed
+  document.addEventListener("DOMContentLoaded", function() {
+    const formSection = document.querySelector('.contact form');
+    function checkVisibility() {
+      const triggerBottom = window.innerHeight * 0.9;
+      const formTop = formSection.getBoundingClientRect().top;
+      if (formTop < triggerBottom) formSection.classList.add('visible');
+    }
+    window.addEventListener('scroll', checkVisibility);
+    checkVisibility();
+  });
+</script>
+{% endblock %}

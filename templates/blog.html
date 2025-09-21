@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" style="background-image: url('{{ url_for('static', filename='images/blog-hero.jpg') }}');">
+  <h1>Our Blog</h1>
+  <p class="tagline">Insights, tips, and updates from Cyber Defence Jamaica</p>
+</section>
+
+<section class="page blog">
+  <h2 style="text-align:center; margin-top:30px;">Latest Articles</h2>
+
+  <div class="cards">
+    <!-- Article 1 -->
+    <div class="card">
+      <h3>Protecting Your Business</h3>
+      <p>Learn how to secure your business from cyber threats effectively.</p>
+      <a href="{{ url_for('blog') }}" class="btn">Read More</a>
+    </div>
+
+    <!-- Article 2 -->
+    <div class="card">
+      <h3>Penetration Testing Tips</h3>
+      <p>Identify vulnerabilities before attackers do with professional testing.</p>
+      <a href="{{ url_for('blog') }}" class="btn">Read More</a>
+    </div>
+
+    <!-- Article 3 -->
+    <div class="card">
+      <h3>Compliance Audits </h3>
+      <p>Understand regulations and ensure your organization meets security standards.</p>
+      <a href="{{ url_for('blog') }}" class="btn">Read More</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const cards = document.querySelectorAll('.card');
+  function checkVisibility() {
+    const triggerBottom = window.innerHeight * 0.9;
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+      if (cardTop < triggerBottom) card.classList.add('visible');
+    });
+  }
+  window.addEventListener('scroll', checkVisibility);
+  checkVisibility();
+});
+</script>
+{% endblock %}
