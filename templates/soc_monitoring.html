@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOC Monitoring</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">Cyber Defence Jamaica</a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='images/soc_bg.jpg') }}');">
+    <h1>SOC Monitoring</h1>
+    <p class="tagline">24/7 monitoring to detect threats and prevent breaches.</p>
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Get Monitored</a>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>About SOC Monitoring</h2>
+    <p class="intro">
+      Security Operations Center monitoring provides real-time threat detection and response to keep your business safe before attacks happen.
+    </p>
+
+    <div class="cards">
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/monitoring_icon.png') }}" alt="24/7 Monitoring">
+        <h3>24/7 Monitoring</h3>
+        <p>Constant surveillance to detect suspicious activities.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/threat_icon.png') }}" alt="Threat Prevention">
+        <h3>Threat Prevention</h3>
+        <p>Immediate alerts and mitigation strategies to prevent breaches.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/report_icon.png') }}" alt="Reports">
+        <h3>Detailed Reports</h3>
+        <p>Actionable insights to strengthen your cybersecurity posture.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Start Monitoring</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Cyber Defence Jamaica. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bug Bounty – Cyber Defence Jamaica</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <a href="/" class="logo">Cyber Defence Jamaica</a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='images/bug_bounty_bg.jpg') }}');">
+    <h1>Protect Your Business Before Hackers Strike</h1>
+    <p class="tagline">Join our Bug Bounty Program and identify vulnerabilities before attackers do</p>
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Start a Bug Bounty Program</a>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="page">
+    <h2>Why Choose Bug Bounty?</h2>
+    <p class="intro">
+      Our ethical hacking program helps you identify vulnerabilities and secure your systems effectively.
+    </p>
+
+    <div class="cards">
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/bug_icon.png') }}" alt="Vulnerability Detection">
+        <h3>Vulnerability Detection</h3>
+        <p>Proactively find and fix security flaws before they are exploited.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/reward_icon.png') }}" alt="Rewards">
+        <h3>Rewards</h3>
+        <p>Ethical hackers are incentivized with rewards for finding vulnerabilities.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/security_icon.png') }}" alt="Business Protection">
+        <h3>Business Protection</h3>
+        <p>Strengthen your systems and ensure customer trust by staying secure.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/compliance_icon.png') }}" alt="Compliance Ready">
+        <h3>Compliance Ready</h3>
+        <p>All testing and reports are compliant with local and international cybersecurity regulations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="page">
+    <h2>How It Works</h2>
+    <div class="cards">
+      <div class="card visible">
+        <h3>1. Program Setup</h3>
+        <p>We configure a customized bug bounty program based on your systems and needs.</p>
+      </div>
+      <div class="card visible">
+        <h3>2. Ethical Testing</h3>
+        <p>Certified ethical hackers test your applications, networks, and software for vulnerabilities.</p>
+      </div>
+      <div class="card visible">
+        <h3>3. Reports & Fixes</h3>
+        <p>Receive detailed reports including risk levels, impact, and recommended fixes.</p>
+      </div>
+      <div class="card visible">
+        <h3>4. Continuous Protection</h3>
+        <p>Stay secure with ongoing program updates and retests as your systems evolve.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="page">
+    <h2>Trusted by Businesses</h2>
+    <p class="intro">See how our clients have strengthened their cybersecurity with our Bug Bounty program.</p>
+
+    <div class="cards">
+      <div class="card visible">
+        <p>"Cyber Defence Jamaica helped us identify vulnerabilities we never knew existed. Truly lifesaving!"</p>
+        <h3>- Tech Startup, Kingston</h3>
+      </div>
+      <div class="card visible">
+        <p>"Their ethical hackers are top-notch. We now feel much safer running our online services."</p>
+        <h3>- E-Commerce Business, Jamaica</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call To Action Section -->
+  <section class="cta">
+    <a href="{{ url_for('contact') }}" class="btn">Get a Free Consultation</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Cyber Defence Jamaica. All rights reserved.</p>
+    <p>📍 Kingston, Jamaica | 📞 +1 (876) 378-2803</p>
+  </footer>
+
+  <!-- Scroll Animation for Cards -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const cards = document.querySelectorAll('.card');
+
+      function checkVisibility() {
+        const triggerBottom = window.innerHeight * 0.9;
+        cards.forEach(card => {
+          const cardTop = card.getBoundingClientRect().top;
+          if (cardTop < triggerBottom) {
+            card.classList.add('visible');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', checkVisibility);
+      checkVisibility();
+    });
+  </script>
+
+</body>
+</html>

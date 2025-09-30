@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penetration Testing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">Cyber Defence Jamaica</a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='images/penetration_bg.jpg') }}');">
+    <h1>Penetration Testing</h1>
+    <p class="tagline">Identify vulnerabilities before attackers do.</p>
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Test Your System</a>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>About Penetration Testing</h2>
+    <p class="intro">
+      Penetration testing simulates real-world attacks to uncover security gaps, helping your organization strengthen systems and prevent breaches.
+    </p>
+
+    <div class="cards">
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/vuln_icon.png') }}" alt="Vulnerability Assessment">
+        <h3>Vulnerability Assessment</h3>
+        <p>Discover weaknesses before attackers do.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/exploit_icon.png') }}" alt="Exploit Simulation">
+        <h3>Exploit Simulation</h3>
+        <p>Test your systems under controlled attack conditions.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/report_icon.png') }}" alt="Detailed Reports">
+        <h3>Detailed Reports</h3>
+        <p>Receive actionable recommendations to improve security.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Schedule a Test</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Cyber Defence Jamaica. All rights reserved.</p>
+  </footer>
+</body>
+</html>

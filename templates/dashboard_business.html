@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Business Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Business Dashboard</h1>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/create_program">Create Program</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="my-programs">
+            <h2>Your Bounty Programs</h2>
+            <div class="card-container">
+                {% for program in programs %}
+                <div class="card">
+                    <h3>{{ program.title }}</h3>
+                    <p>{{ program.description }}</p>
+                    <p>Bounty Pool: ${{ program.bounty_pool }}</p>
+                    <a href="/program/{{ program.id }}">View Submissions</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="submissions">
+            <h2>Submissions</h2>
+            <table>
+                <tr>
+                    <th>Hacker</th>
+                    <th>Program</th>
+                    <th>Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+                {% for sub in submissions %}
+                <tr>
+                    <td>{{ sub.hacker.username }}</td>
+                    <td>{{ sub.program.title }}</td>
+                    <td>{{ sub.title }}</td>
+                    <td>{{ sub.severity }}</td>
+                    <td>{{ sub.status }}</td>
+                    <td>
+                        <a href="/submission/{{ sub.id }}/approve" class="btn-approve">Approve</a>
+                        <a href="/submission/{{ sub.id }}/reject" class="btn-reject">Reject</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </main>
+</body>
+</html>

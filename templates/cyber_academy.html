@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Defence Academy</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">Cyber Defence Jamaica</a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='images/academy_bg.jpg') }}');">
+    <h1>Cyber Defence Academy</h1>
+    <p class="tagline">Train your team in advanced cyber defence techniques and best practices.</p>
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Enroll Now</a>
+    </div>
+  </section>
+
+  <section class="page">
+    <h2>About Cyber Academy</h2>
+    <p class="intro">
+      Our Cyber Defence Academy provides hands-on training, workshops, and courses designed to equip teams with skills to protect their organizations from digital threats.
+    </p>
+
+    <div class="cards">
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/training_icon.png') }}" alt="Hands-on Training">
+        <h3>Hands-on Training</h3>
+        <p>Interactive sessions to build real-world cybersecurity skills.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/courses_icon.png') }}" alt="Expert-led Courses">
+        <h3>Expert-led Courses</h3>
+        <p>Learn from industry professionals with years of experience.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/cert_icon.png') }}" alt="Certification">
+        <h3>Certification</h3>
+        <p>Receive recognition for completing our courses and workshops.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Join Academy</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Cyber Defence Jamaica. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standards Compliance – Cyber Defence Jamaica</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <header>
+    <a href="/" class="logo">Cyber Defence Jamaica</a>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background-image: url('{{ url_for('static', filename='images/compliance_bg.jpg') }}');">
+    <h1>Standards Compliance</h1>
+    <p class="tagline">Align your business with local and international cybersecurity regulations.</p>
+    <div class="cta">
+      <a href="{{ url_for('contact') }}" class="btn">Request an Audit</a>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="page">
+    <h2>Why Standards Compliance Matters</h2>
+    <p class="intro">
+      Ensuring compliance protects your organization from legal risks, strengthens security, and builds trust with clients and partners.
+    </p>
+
+    <div class="cards">
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/data_protection_icon.png') }}" alt="Data Protection">
+        <h3>Data Protection</h3>
+        <p>Follow local regulations like Jamaica’s Data Protection Act and international standards such as GDPR.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/iso_icon.png') }}" alt="International Standards">
+        <h3>International Standards</h3>
+        <p>Align with ISO 27001, PCI DSS, NIST, HIPAA, and other global cybersecurity frameworks.</p>
+      </div>
+      <div class="card visible">
+        <img src="{{ url_for('static', filename='images/trust_icon.png') }}" alt="Build Trust">
+        <h3>Build Trust</h3>
+        <p>Demonstrate to clients, partners, and regulators that your systems are secure and compliant.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a href="{{ url_for('contact') }}" class="btn">Schedule Your Standards Compliance Audit</a>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Cyber Defence Jamaica. All rights reserved.</p>
+  </footer>
+
+  <!-- Scroll Animation -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const cards = document.querySelectorAll('.card');
+      function checkVisibility() {
+        const triggerBottom = window.innerHeight * 0.9;
+        cards.forEach(card => {
+          const cardTop = card.getBoundingClientRect().top;
+          if (cardTop < triggerBottom) card.classList.add('visible');
+        });
+      }
+      window.addEventListener('scroll', checkVisibility);
+      checkVisibility();
+    });
+  </script>
+
+</body>
+</html>

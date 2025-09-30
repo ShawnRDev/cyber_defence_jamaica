@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hacker Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Hacker Dashboard</h1>
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="bounty-programs">
+            <h2>Active Bounty Programs</h2>
+            <div class="card-container">
+                {% for program in programs %}
+                <div class="card">
+                    <h3>{{ program.title }}</h3>
+                    <p>{{ program.description }}</p>
+                    <p>Bounty Pool: ${{ program.bounty_pool }}</p>
+                    <a href="/program/{{ program.id }}/submit" class="btn">Submit Bug</a>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="submissions">
+            <h2>Your Submissions</h2>
+            <table>
+                <tr>
+                    <th>Program</th>
+                    <th>Title</th>
+                    <th>Severity</th>
+                    <th>Status</th>
+                </tr>
+                {% for sub in submissions %}
+                <tr>
+                    <td>{{ sub.program.title }}</td>
+                    <td>{{ sub.title }}</td>
+                    <td>{{ sub.severity }}</td>
+                    <td>{{ sub.status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    </main>
+</body>
+</html>
